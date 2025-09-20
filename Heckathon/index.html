@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTextile - Tekstil Atıkları Farkındalık Platformu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c5530;
+            --secondary-color: #4caf50;
+            --accent-color: #ff5722;
+            --light-color: #f8f9fa;
+            --dark-color: #1a3d1f;
+            --text-color: #333;
+            --text-light: #666;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .auth-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .login-btn {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .login-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .signup-btn {
+            background: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            color: white;
+        }
+
+        .signup-btn:hover {
+            background: var(--dark-color);
+            border-color: var(--dark-color);
+        }
+
+        .language-selector {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 25px;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .language-selector:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease-out;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            animation: fadeInUp 1s ease-out 0.6s both;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            background: var(--dark-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        .counters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        .counter-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .counter-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .counter-number {
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #ffcc00;
+        }
+
+        .counter-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--light-color);
+            position: relative;
+        }
+
+        .about-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            overflow: hidden;
+            border: 5px solid var(--primary-color);
+            box-shadow: var(--shadow);
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Problem Section */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--accent-color);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .problem-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            display: block;
+            margin: 1rem 0;
+        }
+
+        /* Solutions Section */
+        .solutions {
+            background: var(--light-color);
+            position: relative;
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .solution-item {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .solution-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .solution-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .solution-text h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .solution-text p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-member:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: var(--transition);
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .team-member:hover:after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: var(--transition);
+        }
+
+        .team-member:hover .member-photo {
+            transform: scale(1.05);
+        }
+
+        .team-member h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .team-member p {
+            color: var(--text-light);
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: var(--light-color);
+            position: relative;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #fff176, #f57f17);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .pricing-card h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #f57f17;
+            margin: 1.5rem 0;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-card ul li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .pricing-card ul li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .pricing-button {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .pricing-button:hover {
+            background: var(--dark-color);
+            transform: translateY(-3px);
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background: white;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: var(--dark-color);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .faq-answer.active {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        /* Comments Section */
+        .comments {
+            background: var(--light-color);
+        }
+
+        .comment-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background: var(--dark-color);
+            transform: translateY(-3px);
+        }
+
+        .comment-list {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .comment {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .comment-author {
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .comment-date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .comment-content {
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* References Section */
+        .references {
+            background: white;
+        }
+
+        .reference-list {
+            list-style: none;
+            columns: 2;
+            column-gap: 2rem;
+        }
+
+        .reference-list li {
+            margin-bottom: 1rem;
+            break-inside: avoid;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .reference-list li:before {
+            content: '📚';
+            position: absolute;
+            left: 0;
+        }
+
+        .reference-list a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .reference-list a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--primary-color);
+            color: white;
+            position: relative;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: white;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+
+        .map-container {
+            height: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .map-placeholder {
+            background: rgba(255,255,255,0.1);
+            height: 100%;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .footer-link {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 3rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .close {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+            transition: var(--transition);
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h2 {
+            color: var(--primary-color);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .form-submit:hover {
+            background: var(--dark-color);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-light);
+        }
+
+        .form-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .solution-item,
+            .solution-item:nth-child(even) {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .reference-list {
+                columns: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                background: white;
+                width: 250px;
+                height: calc(100vh - 70px);
+                padding: 2rem;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                transition: right 0.3s;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .counter-number {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 80px 0;
+            }
+        }
+
+        /* Additional visual elements */
+        .floating-icon {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: rgba(44, 85, 48, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 5s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        .floating-icon:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-icon:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+
+        .floating-icon:nth-child(3) {
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+
+        .stat-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--accent-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--secondary-color);
+            border-radius: 4px;
+        }
+
+        .visualization {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .vis-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-img">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                EcoTextile
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link"><i class="fas fa-home"></i> <span data-translate="home">Ana Sayfa</span></a></li>
+                <li><a href="#about" class="nav-link"><i class="fas fa-user"></i> <span data-translate="about">Hakkımda</span></a></li>
+                <li><a href="#problem" class="nav-link"><i class="fas fa-exclamation-triangle"></i> <span data-translate="problem">Problem</span></a></li>
+                <li><a href="#solutions" class="nav-link"><i class="fas fa-lightbulb"></i> <span data-translate="solutions">Çözümler</span></a></li>
+                <li><a href="#comments" class="nav-link"><i class="fas fa-comments"></i> <span data-translate="comments">Yorumlar</span></a></li>
+                <li><a href="#references" class="nav-link"><i class="fas fa-book"></i> <span data-translate="references">Kaynakça</span></a></li>
+                <li><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> <span data-translate="contact">İletişim</span></a></li>
+                <li>
+                    <div class="auth-buttons">
+                        <button class="auth-btn login-btn" onclick="openModal('loginModal')"><span data-translate="login">Giriş Yap</span></button>
+                        <button class="auth-btn signup-btn" onclick="openModal('signupModal')"><span data-translate="signup">Kaydol</span></button>
+                    </div>
+                </li>
+                <li>
+                    <select class="language-selector" id="languageSelect">
+                        <option value="tr">🇹🇷 Türkçe</option>
+                        <option value="en">🇺🇸 English</option>
+                        <option value="de">🇩🇪 Deutsch</option>
+                        <option value="fr">🇫🇷 Français</option>
+                        <option value="es">🇪🇸 Español</option>
+                    </select>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 data-translate="heroTitle">Tekstil Atıkları ile Mücadele</h1>
+            <p data-translate="heroSubtitle">Her gün milyonlarca ton tekstil atığı çevremizi kirletiyor. Bu farkındalık sitesinde geçirdiğiniz süre boyunca dünyada kaç kişinin tekstil kirliliği yüzünden hayatını kaybettiğini görebilirsiniz.</p>
+            
+            <a href="#problem" class="cta-button" data-translate="learnMore">Daha Fazla Bilgi Edinin</a>
+            
+            <div class="counters">
+                <div class="counter-box">
+                    <div class="counter-number" id="timeCounter">00:00:00</div>
+                    <div class="counter-label" data-translate="timeSpent">Sitede Geçirilen Süre</div>
+                </div>
+                <div class="counter-box">
+                    <div class="counter-number" id="deathCounter">0</div>
+                    <div class="counter-label" data-translate="deathsPollution">Bu Sürede Kirlilik Yüzünden Ölen Kişi Sayısı</div>
+                </div>
+                <div class="counter-box">
+                    <div class="counter-number" id="wasteCounter">0</div>
+                    <div class="counter-label" data-translate="wasteProduced">Üretilen Tekstil Atığı (kg)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="floating-icon">👕</div>
+        <div class="floating-icon">♻️</div>
+        <div class="floating-icon">🌍</div>
+        
+        <div class="container">
+            <h2 class="section-title" data-translate="aboutTitle">Hakkımda</h2>
+            <div class="about-content">
+                <div class="profile-img">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Profil Fotoğrafı">
+                </div>
+                <p data-translate="aboutText1">Merhaba! Ben çevre konularında farkındalık yaratmaya odaklanan genç bir aktivistim. Tekstil endüstrisinin çevreye verdiği zararları ve bu konuda toplumsal farkındalığın artırılması gerektiğini düşünüyorum.</p>
+                <p data-translate="aboutText2">Bu projeyi, fast fashion'ın dünyamıza verdiği zararları görselleştirmek ve insanlara bu konuda bilgi vermek amacıyla geliştirdim. Amacım, herkesin daha bilinçli tüketim yapmasına katkı sağlamaktır.</p>
+                
+                <div class="visualization">
+                    <div class="vis-title"><i class="fas fa-chart-pie"></i> <span data-translate="wasteDistribution">Tekstil Atık Dağılımı</span></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 73%"></div>
+                    </div>
+                    <p data-translate="wasteLandfill">Üretilen kıyafetlerin <strong>%73'ü</strong> çöplükte son buluyor</p>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 12%"></div>
+                    </div>
+                    <p data-translate="wasteRecycled">Sadece <strong>%12'si</strong> geri dönüştürülüyor</p>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 15%"></div>
+                    </div>
+                    <p data-translate="wasteReused"><strong>%15'i</strong> yeniden kullanılıyor</p>
+                </div>
+                
+                <p data-translate="aboutText3">Geleceğimiz için sürdürülebilir moda ve tekstil endüstrisini desteklememiz gerekiyor. Bu platform, bu farkındalığı yaratmak için küçük bir adım.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section" id="problem">
+        <div class="container">
+            <h2 class="section-title" data-translate="problemTitle">Tekstil Atıkları Sorunu</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3><i class="fas fa-trash"></i> <span data-translate="wasteProduction">Küresel Atık Üretimi</span></h3>
+                    <span class="stat-number">92 Milyon Ton</span>
+                    <span class="stat-badge">+2% yıllık</span>
+                    <p data-translate="wasteProductionDesc">Her yıl dünya genelinde üretilen tekstil atığı miktarı</p>
+                </div>
+                <div class="problem-card">
+                    <h3><i class="fas fa-tint"></i> <span data-translate="waterConsumption">Su Tüketimi</span></h3>
+                    <span class="stat-number">2.700 Litre</span>
+                    <p data-translate="waterConsumptionDesc">Bir adet pamuklu t-shirt üretimi için gereken su miktarı</p>
+                </div>
+                <div class="problem-card">
+                    <h3><i class="fas fa-flask"></i> <span data-translate="chemicalPollution">Kimyasal Kirlilik</span></h3>
+                    <span class="stat-number">%20</span>
+                    <p data-translate="chemicalPollutionDesc">Küresel su kirliliğinin tekstil endüstrisinden kaynaklanan oranı</p>
+                </div>
+                <div class="problem-card">
+                    <h3><i class="fas fa-smog"></i> <span data-translate="carbonEmission">Karbon Emisyonu</span></h3>
+                    <span class="stat-number">1.2 Milyar Ton</span>
+                    <p data-translate="carbonEmissionDesc">Tekstil sektörünün yıllık CO2 emisyonu</p>
+                </div>
+                <div class="problem-card">
+                    <h3><i class="fas fa-hourglass-half"></i> <span data-translate="decompositionTime">Çözülme Süresi</span></h3>
+                    <span class="stat-number">200+ Yıl</span>
+                    <p data-translate="decompositionTimeDesc">Sentetik kıyafetlerin doğada çözülme süresi</p>
+                </div>
+                <div class="problem-card">
+                    <h3><i class="fas fa-landmark"></i> <span data-translate="landfillWaste">Çöplük Atıkları</span></h3>
+                    <span class="stat-number">%73</span>
+                    <p data-translate="landfillWasteDesc">Üretilen kıyafetlerin çöplükte sonu gelen oranı</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="section solutions" id="solutions">
+        <div class="container">
+            <h2 class="section-title" data-translate="solutionsTitle">Yaratıcı Çözümler</h2>
+            <div class="solutions-grid">
+                <div class="solution-item">
+                    <div class="solution-icon">♻️</div>
+                    <div class="solution-text">
+                        <h3 data-translate="solution1Title">Tekstil Geri Dönüşüm Merkezleri</h3>
+                        <p data-translate="solution1Desc">Şehirlerde kurulacak özel geri dönüşüm merkezleri ile eski kıyafetler yeniden değerlendirilir.</p>
+                    </div>
+                </div>
+                <div class="solution-item">
+                    <div class="solution-icon">🌱</div>
+                    <div class="solution-text">
+                        <h3 data-translate="solution2Title">Organik Malzeme Kullanımı</h3>
+                        <p data-translate="solution2Desc">Doğal ve organik pamuk, keten gibi malzemelerle üretim yaparak çevresel etkiyi azaltmak.</p>
+                    </div>
+                </div>
+                <div class="solution-item">
+                    <div class="solution-icon">💡</div>
+                    <div class="solution-text">
+                        <h3 data-translate="solution3Title">Akıllı Tekstil Teknolojisi</h3>
+                        <p data-translate="solution3Desc">Biyobozunur malzemelerle üretilmiş akıllı tekstiller ve sürdürülebilir üretim yöntemleri.</p>
+                    </div>
+                </div>
+                <div class="solution-item">
+                    <div class="solution-icon">🤝</div>
+                    <div class="solution-text">
+                        <h3 data-translate="solution4Title">Kıyafet Paylaşım Platformları</h3>
+                        <p data-translate="solution4Desc">Kullanılmayan kıyafetlerin değiş-tokuş edilebileceği dijital platformlar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comments Section -->
+    <section class="section comments" id="comments">
+        <div class="container">
+            <h2 class="section-title" data-translate="commentsTitle">Kullanıcı Yorumları</h2>
+            
+            <div class="comment-form">
+                <h3 data-translate="addComment">Yorum Ekle</h3>
+                <form id="commentForm">
+                    <div class="form-group">
+                        <label for="commentName" data-translate="name">Adınız</label>
+                        <input type="text" id="commentName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="commentEmail" data-translate="email">E-posta</label>
+                        <input type="email" id="commentEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="commentMessage" data-translate="message">Mesajınız</label>
+                        <textarea id="commentMessage" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" data-translate="submit">Gönder</button>
+                </form>
+            </div>
+            
+            <div class="comment-list" id="commentList">
+                <!-- Comments will be added here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- References Section -->
+    <section class="section references" id="references">
+        <div class="container">
+            <h2 class="section-title" data-translate="referencesTitle">Kaynakça</h2>
+            
+            <ul class="reference-list">
+                <li>
+                    <a href="https://www.unenvironment.org/news-and-stories/story/putting-brakes-fast-fashion" target="_blank">
+                        United Nations Environment Programme. (2021). Putting the brakes on fast fashion.
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.ellenmacarthurfoundation.org/assets/downloads/publications/A-New-Textiles-Economy_Full-Report.pdf" target="_blank">
+                        Ellen MacArthur Foundation. (2017). A new textiles economy: Redesigning fashion's future.
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.worldbank.org/en/news/feature/2019/09/23/costo-moda-medio-ambiente" target="_blank">
+                        World Bank. (2019). How much do our wardrobes cost to the environment?
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7643180/" target="_blank">
+                        Niinimäki, K., Peters, G., Dahlbo, H., Perry, P., Rissanen, T., & Gwilt, A. (2020). The environmental price of fast fashion.
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.sciencedirect.com/science/article/abs/pii/S0959652618330798" target="_blank">
+                        Sandin, G., & Peters, G. M. (2018). Environmental impact of textile reuse and recycling – A review.
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.researchgate.net/publication/344520279_Sustainable_Fashion_Consumption_and_the_Fast_Fashion_Conundrum_Fashionable_Yet_Sustainable" target="_blank">
+                        Mukendi, A., Davies, I., Glozer, S., & McDonagh, P. (2020). Sustainable fashion consumption and the fast fashion conundrum.
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;" data-translate="contactTitle">İletişim</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3 data-translate="contactSubtitle">Bize Ulaşın</h3>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4 data-translate="addressTitle">Adres</h4>
+                            <p data-translate="address">123 Çevre Sokak, Kadıköy, İstanbul</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 data-translate="emailTitle">E-posta</h4>
+                            <p>info@ecotextile.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 data-translate="phoneTitle">Telefon</h4>
+                            <p>+90 212 345 67 89</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span style="margin-left: 10px;" data-translate="map">Harita Görünümü</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                <div class="logo-img">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                EcoTextile
+            </div>
+            
+            <div class="footer-links">
+                <a href="#home" class="footer-link" data-translate="home">Ana Sayfa</a>
+                <a href="#about" class="footer-link" data-translate="about">Hakkımda</a>
+                <a href="#problem" class="footer-link" data-translate="problem">Problem</a>
+                <a href="#solutions" class="footer-link" data-translate="solutions">Çözümler</a>
+                <a href="#comments" class="footer-link" data-translate="comments">Yorumlar</a>
+                <a href="#references" class="footer-link" data-translate="references">Kaynakça</a>
+                <a href="#contact" class="footer-link" data-translate="contact">İletişim</a>
+            </div>
+            
+            <div class="copyright" data-translate="copyright">© 2023 EcoTextile. Tüm Hakları Saklıdır.</div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h2 data-translate="login">Giriş Yap</h2>
+                <p data-translate="loginSubtitle">Hesabınıza erişmek için giriş yapın</p>
+            </div>
+            <form>
+                <div class="form-group">
+                    <label for="loginEmail" data-translate="email">E-posta</label>
+                    <input type="email" id="loginEmail" placeholder="E-posta adresiniz" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword" data-translate="password">Şifre</label>
+                    <input type="password" id="loginPassword" placeholder="Şifreniz" required>
+                </div>
+                <button type="submit" class="form-submit" data-translate="login">Giriş Yap</button>
+                <div class="form-footer">
+                    <span data-translate="noAccount">Hesabınız yok mu?</span> <a href="#" onclick="openModal('signupModal'); closeModal();" data-translate="signup">Kaydol</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h2 data-translate="signup">Hesap Oluştur</h2>
+                <p data-translate="signupSubtitle">Yeni bir hesap oluşturun</p>
+            </div>
+            <form>
+                <div class="form-group">
+                    <label for="signupName" data-translate="name">Ad Soyad</label>
+                    <input type="text" id="signupName" placeholder="Adınız ve soyadınız" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail" data-translate="email">E-pasta</label>
+                    <input type="email" id="signupEmail" placeholder="E-posta adresiniz" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword" data-translate="password">Şifre</label>
+                    <input type="password" id="signupPassword" placeholder="Şifreniz" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirmPassword" data-translate="confirmPassword">Şifre Tekrar</label>
+                    <input type="password" id="signupConfirmPassword" placeholder="Şifrenizi tekrar girin" required>
+                </div>
+                <button type="submit" class="form-submit" data-translate="signup">Kaydol</button>
+                <div class="form-footer">
+                    <span data-translate="haveAccount">Zaten hesabınız var mı?</span> <a href="#" onclick="openModal('loginModal'); closeModal();" data-translate="login">Giriş Yap</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Translation data
+        const translations = {
+            tr: {
+                // Navigation
+                home: "Ana Sayfa",
+                about: "Hakkımda",
+                problem: "Problem",
+                solutions: "Çözümler",
+                comments: "Yorumlar",
+                references: "Kaynakça",
+                contact: "İletişim",
+                login: "Giriş Yap",
+                signup: "Kaydol",
+                
+                // Hero section
+                heroTitle: "Tekstil Atıkları ile Mücadele",
+                heroSubtitle: "Her gün milyonlarca ton tekstil atığı çevremizi kirletiyor. Bu farkındalık sitesinde geçirdiğiniz süre boyunca dünyada kaç kişinin tekstil kirliliği yüzünden hayatını kaybettiğini görebilirsiniz.",
+                learnMore: "Daha Fazla Bilgi Edinin",
+                timeSpent: "Sitede Geçirilen Süre",
+                deathsPollution: "Bu Sürede Kirlilik Yüzünden Ölen Kişi Sayısı",
+                wasteProduced: "Üretilen Tekstil Atığı (kg)",
+                
+                // About section
+                aboutTitle: "Hakkımda",
+                aboutText1: "Merhaba! Ben çevre konularında farkındalık yaratmaya odaklanan genç bir aktivistim. Tekstil endüstrisinin çevreye verdiği zararları ve bu konuda toplumsal farkındalığın artırılması gerektiğini düşünüyorum.",
+                aboutText2: "Bu projeyi, fast fashion'ın dünyamıza verdiği zararları görselleştirmek ve insanlara bu konuda bilgi vermek amacıyla geliştirdim. Amacım, herkesin daha bilinçli tüketim yapmasına katkı sağlamaktır.",
+                aboutText3: "Geleceğimiz için sürdürülebilir moda ve tekstil endüstrisini desteklememiz gerekiyor. Bu platform, bu farkındalığı yaratmak için küçük bir adım.",
+                wasteDistribution: "Tekstil Atık Dağılımı",
+                wasteLandfill: "Üretilen kıyafetlerin %73'ü çöplükte son buluyor",
+                wasteRecycled: "Sadece %12'si geri dönüştürülüyor",
+                wasteReused: "%15'i yeniden kullanılıyor",
+                
+                // Problem section
+                problemTitle: "Tekstil Atıkları Sorunu",
+                wasteProduction: "Küresel Atık Üretimi",
+                wasteProductionDesc: "Her yıl dünya genelinde üretilen tekstil atığı miktarı",
+                waterConsumption: "Su Tüketimi",
+                waterConsumptionDesc: "Bir adet pamuklu t-shirt üretimi için gereken su miktarı",
+                chemicalPollution: "Kimyasal Kirlilik",
+                chemicalPollutionDesc: "Küresel su kirliliğinin tekstil endüstrisinden kaynaklanan oranı",
+                carbonEmission: "Karbon Emisyonu",
+                carbonEmissionDesc: "Tekstil sektörünün yıllık CO2 emisyonu",
+                decompositionTime: "Çözülme Süresi",
+                decompositionTimeDesc: "Sentetik kıyafetlerin doğada çözülme süresi",
+                landfillWaste: "Çöplük Atıkları",
+                landfillWasteDesc: "Üretilen kıyafetlerin çöplükte sonu gelen oranı",
+                
+                // Solutions section
+                solutionsTitle: "Yaratıcı Çözümler",
+                solution1Title: "Tekstil Geri Dönüşüm Merkezleri",
+                solution1Desc: "Şehirlerde kurulacak özel geri dönüşüm merkezleri ile eski kıyafetler yeniden değerlendirilir.",
+                solution2Title: "Organik Malzeme Kullanımı",
+                solution2Desc: "Doğal ve organik pamuk, keten gibi malzemelerle üretim yaparak çevresel etkiyi azaltmak.",
+                solution3Title: "Akıllı Tekstil Teknolojisi",
+                solution3Desc: "Biyobozunur malzemelerle üretilmiş akıllı tekstiller ve sürdürülebilir üretim yöntemleri.",
+                solution4Title: "Kıyafet Paylaşım Platformları",
+                solution4Desc: "Kullanılmayan kıyafetlerin değiş-tokuş edilebileceği dijital platformlar.",
+                
+                // Comments section
+                commentsTitle: "Kullanıcı Yorumları",
+                addComment: "Yorum Ekle",
+                name: "Adınız",
+                email: "E-posta",
+                message: "Mesajınız",
+                submit: "Gönder",
+                
+                // References section
+                referencesTitle: "Kaynakça",
+                
+                // Contact section
+                contactTitle: "İletişim",
+                contactSubtitle: "Bize Ulaşın",
+                addressTitle: "Adres",
+                address: "123 Çevre Sokak, Kadıköy, İstanbul",
+                emailTitle: "E-posta",
+                phoneTitle: "Telefon",
+                map: "Harita Görünümü",
+                
+                // Footer
+                copyright: "© 2023 EcoTextile. Tüm Hakları Saklıdır.",
+                
+                // Modals
+                loginSubtitle: "Hesabınıza erişmek için giriş yapın",
+                signupSubtitle: "Yeni bir hesap oluşturun",
+                password: "Şifre",
+                confirmPassword: "Şifre Tekrar",
+                noAccount: "Hesabınız yok mu?",
+                haveAccount: "Zaten hesabınız var mı?"
+            },
+            en: {
+                // Navigation
+                home: "Home",
+                about: "About",
+                problem: "Problem",
+                solutions: "Solutions",
+                comments: "Comments",
+                references: "References",
+                contact: "Contact",
+                login: "Login",
+                signup: "Sign Up",
+                
+                // Hero section
+                heroTitle: "Fight Against Textile Waste",
+                heroSubtitle: "Every day, millions of tons of textile waste pollute our environment. On this awareness site, you can see how many people have died due to textile pollution during your visit.",
+                learnMore: "Learn More",
+                timeSpent: "Time Spent on Site",
+                deathsPollution: "Deaths Due to Pollution in This Time",
+                wasteProduced: "Textile Waste Produced (kg)",
+                
+                // About section
+                aboutTitle: "About Me",
+                aboutText1: "Hello! I am a young activist focused on raising awareness about environmental issues. I believe in the harmful effects of the textile industry on the environment and the need to increase social awareness on this issue.",
+                aboutText2: "I developed this project to visualize the damage caused by fast fashion to our world and to inform people about it. My aim is to contribute to everyone making more conscious consumption.",
+                aboutText3: "For our future, we need to support sustainable fashion and the textile industry. This platform is a small step to create this awareness.",
+                wasteDistribution: "Textile Waste Distribution",
+                wasteLandfill: "73% of produced clothing ends up in landfills",
+                wasteRecycled: "Only 12% is recycled",
+                wasteReused: "15% is reused",
+                
+                // Problem section
+                problemTitle: "Textile Waste Problem",
+                wasteProduction: "Global Waste Production",
+                wasteProductionDesc: "Amount of textile waste produced worldwide each year",
+                waterConsumption: "Water Consumption",
+                waterConsumptionDesc: "Amount of water required to produce one cotton t-shirt",
+                chemicalPollution: "Chemical Pollution",
+                chemicalPollutionDesc: "Percentage of global water pollution from the textile industry",
+                carbonEmission: "Carbon Emission",
+                carbonEmissionDesc: "Annual CO2 emissions of the textile sector",
+                decompositionTime: "Decomposition Time",
+                decompositionTimeDesc: "Decomposition time of synthetic garments in nature",
+                landfillWaste: "Landfill Waste",
+                landfillWasteDesc: "Percentage of produced clothing that ends up in landfills",
+                
+                // Solutions section
+                solutionsTitle: "Creative Solutions",
+                solution1Title: "Textile Recycling Centers",
+                solution1Desc: "Old clothes are repurposed with special recycling centers to be established in cities.",
+                solution2Title: "Use of Organic Materials",
+                solution2Desc: "Reducing environmental impact by production with natural and organic materials such as cotton and linen.",
+                solution3Title: "Smart Textile Technology",
+                solution3Desc: "Smart textiles produced with biodegradable materials and sustainable production methods.",
+                solution4Title: "Clothing Sharing Platforms",
+                solution4Desc: "Digital platforms where unused clothes can be exchanged.",
+                
+                // Comments section
+                commentsTitle: "User Comments",
+                addComment: "Add Comment",
+                name: "Your Name",
+                email: "Email",
+                message: "Your Message",
+                submit: "Submit",
+                
+                // References section
+                referencesTitle: "References",
+                
+                // Contact section
+                contactTitle: "Contact",
+                contactSubtitle: "Get in Touch",
+                addressTitle: "Address",
+                address: "123 Environment Street, Kadıköy, Istanbul",
+                emailTitle: "Email",
+                phoneTitle: "Phone",
+                map: "Map View",
+                
+                // Footer
+                copyright: "© 2023 EcoTextile. All Rights Reserved.",
+                
+                // Modals
+                loginSubtitle: "Access your account by logging in",
+                signupSubtitle: "Create a new account",
+                password: "Password",
+                confirmPassword: "Confirm Password",
+                noAccount: "Don't have an account?",
+                haveAccount: "Already have an account?"
+            }
+        };
+
+        // Set initial language
+        let currentLang = 'tr';
+
+        // Function to change language
+        function changeLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // Update selected language in dropdown
+            document.getElementById('languageSelect').value = lang;
+        }
+
+        // Timer and counter functionality
+        let startTime = Date.now();
+        let deathCount = 0;
+        let wasteCount = 0;
+        
+        function updateCounters() {
+            let elapsedTime = Math.floor((Date.now() - startTime) / 1000);
+            let hours = Math.floor(elapsedTime / 3600);
+            let minutes = Math.floor((elapsedTime % 3600) / 60);
+            let seconds = elapsedTime % 60;
+            
+            document.getElementById('timeCounter').textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Update death counter (assume 1 death every 5 seconds due to pollution)
+            deathCount = Math.floor(elapsedTime / 5);
+            document.getElementById('deathCounter').textContent = deathCount;
+            
+            // Update waste counter (assume 100kg of textile waste produced every second globally)
+            wasteCount = Math.floor(elapsedTime * 100);
+            document.getElementById('wasteCounter').textContent = wasteCount.toLocaleString();
+        }
+        
+        setInterval(updateCounters, 1000);
+        
+        // FAQ toggle functionality
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const isActive = answer.classList.contains('active');
+            
+            // Close all FAQ answers
+            document.querySelectorAll('.faq-answer').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.faq-question').forEach(item => {
+                item.querySelector('span:last-child').textContent = '+';
+            });
+            
+            // If it wasn't active, open it
+            if (!isActive) {
+                answer.classList.add('active');
+                element.querySelector('span:last-child').textContent = '-';
+            }
+        }
+        
+        // Modal functionality
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+        
+        function closeModal() {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+        }
+        
+        // Comment functionality
+        document.getElementById('commentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('commentName').value;
+            const email = document.getElementById('commentEmail').value;
+            const message = document.getElementById('commentMessage').value;
+            
+            if (name && email && message) {
+                const commentList = document.getElementById('commentList');
+                
+                const comment = document.createElement('div');
+                comment.className = 'comment';
+                comment.innerHTML = `
+                    <div class="comment-header">
+                        <span class="comment-author">${name}</span>
+                        <span class="comment-date">${new Date().toLocaleDateString()}</span>
+                    </div>
+                    <div class="comment-content">${message}</div>
+                `;
+                
+                commentList.prepend(comment);
+                
+                // Clear form
+                document.getElementById('commentForm').reset();
+                
+                // Save to localStorage
+                saveComment(name, email, message);
+            }
+        });
+        
+        function saveComment(name, email, message) {
+            let comments = JSON.parse(localStorage.getItem('comments')) || [];
+            comments.unshift({
+                name,
+                email,
+                message,
+                date: new Date().toISOString()
+            });
+            
+            // Keep only the latest 10 comments
+            if (comments.length > 10) {
+                comments = comments.slice(0, 10);
+            }
+            
+            localStorage.setItem('comments', JSON.stringify(comments));
+        }
+        
+        function loadComments() {
+            const comments = JSON.parse(localStorage.getItem('comments')) || [];
+            const commentList = document.getElementById('commentList');
+            
+            commentList.innerHTML = '';
+            
+            comments.forEach(comment => {
+                const commentElement = document.createElement('div');
+                commentElement.className = 'comment';
+                commentElement.innerHTML = `
+                    <div class="comment-header">
+                        <span class="comment-author">${comment.name}</span>
+                        <span class="comment-date">${new Date(comment.date).toLocaleDateString()}</span>
+                    </div>
+                    <div class="comment-content">${comment.message}</div>
+                `;
+                
+                commentList.appendChild(commentElement);
+            });
+        }
+        
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+        
+        // Mobile menu toggle
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    document.getElementById('navMenu').classList.remove('active');
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Language selector change event
+        document.getElementById('languageSelect').addEventListener('change', function() {
+            changeLanguage(this.value);
+        });
+        
+        // Form submission prevention
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert(currentLang === 'tr' ? 'Form gönderildi! (Bu demo için gerçek form işleme eklenmemiştir)' : 'Form submitted! (Real form processing is not implemented for this demo)');
+                closeModal();
+            });
+        });
+        
+        // Initialize on load
+        window.onload = function() {
+            updateCounters();
+            loadComments();
+            changeLanguage('tr');
+        };
+    </script>
+</body>
+</html>
